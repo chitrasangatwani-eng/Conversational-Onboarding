@@ -1,4 +1,4 @@
-import { openHelp, setLang } from "./engine/flow";
+import { openHelp, setPageLang } from "./engine/flow";
 import { T } from "./engine/t";
 import { useAppState } from "./engine/store";
 import { DemoPanel } from "./DemoPanel";
@@ -35,8 +35,8 @@ export function App() {
           <div className="topbar-title">{T("Open an account")}</div>
           {/* Page language. The assistant's own picker offers more languages. */}
           <div className="lang-toggle" role="group" aria-label="Language / भाषा">
-            <button aria-pressed={s.lang === "en"} onClick={() => setLang("en")}>English</button>
-            <button aria-pressed={s.lang === "hi"} onClick={() => setLang("hi")} lang="hi">हिन्दी</button>
+            <button aria-pressed={s.pageLang === "en"} onClick={() => setPageLang("en")}>English</button>
+            <button aria-pressed={s.pageLang === "hi"} onClick={() => setPageLang("hi")} lang="hi">हिन्दी</button>
           </div>
           <div className="topbar-user">{T("Arjun Sunil Patil · Applicant")}</div>
         </header>

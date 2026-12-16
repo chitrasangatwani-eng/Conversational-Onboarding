@@ -26,7 +26,7 @@ export function ChatSheet() {
             <div style={{ fontSize: 12, color: "#5f6b80" }}>{s.translating ? "Translating…" : LR("Your onboarding", "आपका ऑनबोर्डिंग")}</div>
           </div>
           <LangSelect />
-          <button className="btn accent btn-12" onClick={() => { set({ vmode: true, speak: true }); setTimeout(() => greet(), 200); }}>Talk</button>
+          <button className="btn accent btn-12" onClick={() => { set({ vmode: true, speak: true }); setTimeout(() => greet(), 200); }}>{LR("Talk", "बोलें")}</button>
           <button className="close" onClick={closeSheet} aria-label="Close">✕</button>
         </div>
         <div className="sheet-strip">{LR("Never share your OTP, PIN or password here. We will never ask for them.", "यहाँ अपना OTP, PIN या पासवर्ड कभी न भेजें। हम इन्हें कभी नहीं माँगते।")}</div>

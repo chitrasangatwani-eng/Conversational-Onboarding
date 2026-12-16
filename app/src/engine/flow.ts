@@ -56,6 +56,13 @@ export function talkFromHome() {
   ask(L("Talk to a person", "किसी व्यक्ति से बात करें"), intentHandoff());
 }
 export const turnOffHelp = () => { closeSheet(); set({ helpOn: false }); };
+/** Top-bar toggle: the page language. The assistant follows it, and can still be set on its own. */
+export function setPageLang(code: "en" | "hi") {
+  set({ pageLang: code });
+  if (get().lang !== code) setLang(code);
+}
+
+/** The assistant's language (its own picker). The page stays as it is. */
 export function setLang(code: string) {
   stopSpeak();
   stopListen();
