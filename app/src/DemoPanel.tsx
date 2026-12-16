@@ -53,6 +53,7 @@ export function DemoPanel() {
         <select className="ctl-select" value={s.fail} onChange={(e) => set({ fail: e.target.value as Fail })}>
           <option value="none">None (everything passes)</option>
           <option value="blur">PAN photo unreadable</option>
+          <option value="pan">Name doesn't match PAN (personal details)</option>
           <option value="name">Name mismatch, PAN vs Aadhaar</option>
           {full && <>
             <option value="otp">Aadhaar OTP can't be received</option>

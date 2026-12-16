@@ -1,4 +1,4 @@
-import { get, set, resetFlow, type Ovd, type Screen, type State } from "./store";
+import { get, set, resetFlow, type Ovd, type Screen, type State, PAN_NAME } from "./store";
 import { L, clearFailures, loadLang } from "./i18n";
 import { checkOtp, requestOtp } from "./otp";
 import { backend, firebaseWeb, otpChannel } from "./api";
@@ -116,6 +116,8 @@ export const changeNumber = () => set({ mobStage: "enter", otp: "", otpErr: "", 
 
 // ---- Personal details ----
 
+export const PAN_NAME_ERR = "This name doesn't match your PAN records (ID-305). Type it exactly as printed on your PAN card, including any initials.";
+
 export function detailsError(): string {
   const s = get();
   const okName = s.dName.trim().length >= 3;
@@ -132,6 +134,14 @@ export function detailsError(): string {
 export function saveDetails() {
   const e = detailsError();
   if (e) { set({ dErr: e }); return; }
+  const q = get();
+  if (q.fail === "pan") {
+    // Demo: the PAN check says the name differs. It passes once the name is typed exactly as on the PAN.
+    const norm = (v: string) => v.toLowerCase().replace(/[.\s]+/g, " ").trim();
+    if (norm(q.dName) !== norm(PAN_NAME)) { set({ dErr: PAN_NAME_ERR, reason: "pan" }); return; }
+    set({ det: "done", screen: "home", dErr: "", reason: "", fail: "none" });
+    return;
+  }
   set({ det: "done", screen: "home", dErr: "" });
 }
 

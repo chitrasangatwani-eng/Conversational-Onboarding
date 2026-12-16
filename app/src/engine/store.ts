@@ -6,7 +6,9 @@ import type { Msg } from "./types";
 // component state.
 
 export type StepState = "todo" | "pending" | "done" | "rejected";
-export type Fail = "none" | "blur" | "name" | "otp" | "video" | "security";
+export type Fail = "none" | "blur" | "name" | "otp" | "video" | "security" | "pan";
+/** The name printed on the sample applicant's PAN, for the "name doesn't match PAN" demo. */
+export const PAN_NAME = "Arjun S. Patil";
 export type Ovd = "pan" | "aadhaar" | "passport" | "voter" | "dl" | "nrega" | "npr";
 export type Screen = "home" | "mobile" | "details" | "secure" | "idchoice" | "addrchoice" | "aadhaar" | "form60" | "vkyc" | "fees" | "review";
 export type WhyKey = "" | "aadhaar" | "mobNum" | "dName" | "dDob" | "dEmail" | "dPin" | "pan" | "addr" | "vk";
@@ -84,7 +86,7 @@ export interface State {
   dPin: string;
   dErr: string;
   id: StepState;
-  reason: "" | "blur" | "name" | "otp";
+  reason: "" | "blur" | "name" | "otp" | "pan";
   addr: StepState;
   selfie: StepState;
   vk: "ready" | "connecting" | "live";

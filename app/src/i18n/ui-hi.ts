@@ -89,6 +89,7 @@ export const HI: Record<string, string> = {
   "Enter your date of birth as DD/MM/YYYY. You must be 18 or older.": "अपनी जन्म तिथि DD/MM/YYYY में डालें। आपकी उम्र 18 या उससे ज़्यादा होनी चाहिए।",
   "Enter your email address below to get your OTP by email.": "ईमेल पर OTP पाने के लिए नीचे अपना ईमेल पता डालें।",
   "Enter your full name as on your PAN.": "अपना पूरा नाम वैसे ही डालें जैसा PAN पर है।",
+  "This name doesn't match your PAN records (ID-305). Type it exactly as printed on your PAN card, including any initials.": "यह नाम आपके PAN रिकॉर्ड से मेल नहीं खाता (ID-305)। इसे बिल्कुल वैसे ही लिखें जैसा आपके PAN कार्ड पर छपा है, इनिशियल समेत।",
   "Enter your mobile number or your email.": "अपना मोबाइल नंबर या ईमेल डालें।",
   "Enter your mobile number or your email. Either one is enough: we'll email the 6-digit OTP if you give an email, otherwise we'll send it {how}.": "अपना मोबाइल नंबर या ईमेल डालें। कोई एक काफ़ी है: ईमेल देने पर 6 अंकों का OTP ईमेल पर आएगा, वरना हम इसे {how} भेजेंगे।",
   "Estimated income this year": "इस साल की अनुमानित आय",
