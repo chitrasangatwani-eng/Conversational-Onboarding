@@ -44,7 +44,7 @@ export async function fetchFromDigiLocker(purpose: LockerPurpose, expectedName: 
     const r = await post<{ state: string; url: string }>("/api/digilocker/start", { purpose, expectedName });
     state = r.state;
     // The demo DigiLocker page follows the app's language (Hindi or English).
-    win.location.href = r.url.startsWith("/") ? API_BASE + r.url + (get().lang === "hi" ? "&lang=hi" : "") : r.url;
+    win.location.href = r.url.startsWith("/") ? API_BASE + r.url + (get().pageLang === "hi" ? "&lang=hi" : "") : r.url;
   } catch {
     win.close();
     return { ok: false, reason: "error" };
