@@ -135,11 +135,11 @@ export function saveDetails() {
   const e = detailsError();
   if (e) { set({ dErr: e }); return; }
   const q = get();
-  if (q.fail === "pan") {
+  if (q.panCheck || q.fail === "pan") {
     // Demo: the PAN check says the name differs. It passes once the name is typed exactly as on the PAN.
     const norm = (v: string) => v.toLowerCase().replace(/[.\s]+/g, " ").trim();
     if (norm(q.dName) !== norm(PAN_NAME)) { set({ dErr: PAN_NAME_ERR, reason: "pan" }); return; }
-    set({ det: "done", screen: "home", dErr: "", reason: "", fail: "none" });
+    set({ det: "done", screen: "home", dErr: "", reason: "", fail: q.fail === "pan" ? "none" : q.fail });
     return;
   }
   set({ det: "done", screen: "home", dErr: "" });
