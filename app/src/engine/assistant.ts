@@ -51,11 +51,17 @@ export function ask(label: string, reply: Msg[] | Promise<Msg[]>) {
   });
 }
 
+/** The personal-details name failed the PAN check (demo failure "pan") and hasn't been fixed yet. */
+const panBlocked = (q: ReturnType<typeof get>) => q.reason === "pan" && q.det !== "done";
+/** Questions about that failure, in English, Hinglish or Hindi. */
+const PAN_Q = /name|naam|mismatch|match|नाम|अलग|मेल|मैच|reject|fail|why|error|305|kyun|क्यों|problem|dikkat|दिक्कत|गलत|galat/;
+
 /** Step-aware opening line for voice help. */
 export function contextTip(): string {
   const q = get();
   let t: string;
   if (q.selfie === "rejected") t = L("Your Video KYC call dropped. That's usually low light or a weak connection. Want to retry or get a call back?", "आपकी वीडियो KYC कॉल कट गई। आमतौर पर यह कम रोशनी या कमज़ोर कनेक्शन से होता है। दोबारा कोशिश करें?");
+  else if (panBlocked(q)) t = L("Your name didn't match your PAN records (ID-305). Ask me why and I'll walk you through the fix.", "आपका नाम PAN रिकॉर्ड से मेल नहीं खाया (ID-305)। मुझसे पूछें क्यों, मैं ठीक करने में मदद करूँगा।");
   else if (q.id === "rejected") t = L("Your last identity step didn't go through. Ask me why and I'll walk you through the fix.", "आपका पिछला पहचान चरण पूरा नहीं हुआ। मुझसे पूछें क्यों, मैं ठीक करने में मदद करूँगा।");
   else if (q.mob !== "done") t = L("You're verifying your mobile number. Use the number linked to your Aadhaar, then enter the OTP we send.", "आप मोबाइल नंबर सत्यापित कर रहे हैं। आधार से जुड़ा नंबर इस्तेमाल करें, फिर हमारा भेजा OTP डालें।");
   else if (q.det !== "done") t = L("You're on personal details. Your name and date of birth are filled in. Check they match your PAN, then add your email and PIN code.", "आप व्यक्तिगत विवरण पर हैं। नाम और जन्मतिथि भरी हुई है। जाँचें कि वे PAN से मिलते हैं, फिर ईमेल और पिन कोड जोड़ें।");
@@ -198,8 +204,18 @@ export const intentFees = (): Msg[] => [
 
 const intentOtp = (): Msg[] => [say(L("Please do not share OTPs, PINs or passwords in this chat. We will never ask for them, and I cannot use them. If someone asked you for it, stop and tell us.", "कृपया इस चैट में OTP, PIN या पासवर्ड न भेजें। हम इन्हें कभी नहीं माँगते, और मैं इन्हें इस्तेमाल नहीं कर सकता। अगर किसी ने माँगा हो, तो रुकें और हमें बताएँ।"))];
 
+/** The personal-details name didn't match the PAN check (ID-305). The assistant can't see the PAN, so it explains how to fix it. */
+const intentPanFix = (): Msg[] => [
+  ...src(
+    "Your name didn't match your PAN records (ID-305). This is common and doesn't mean anything is wrong with you or your PAN. The check needs your name exactly as printed on your PAN card. If your PAN shows an initial, like \"S.\" for a middle name, type the initial, not the full middle name. I can't see your PAN, so please check the card. If your PAN itself has a mistake, you can get it corrected and continue later.",
+    "आपका नाम PAN रिकॉर्ड से मेल नहीं खाया (ID-305)। यह आम बात है, इसका मतलब यह नहीं कि आपमें या आपके PAN में कोई गड़बड़ है। जाँच के लिए नाम बिल्कुल वैसा चाहिए जैसा PAN कार्ड पर छपा है। अगर PAN पर बीच के नाम की जगह सिर्फ़ इनिशियल है, जैसे \"S.\", तो पूरा नाम नहीं, सिर्फ़ इनिशियल लिखें। मैं आपका PAN नहीं देख सकता, इसलिए कृपया कार्ड देखें। अगर PAN पर ही गलती है, तो उसे ठीक करवाकर बाद में आगे बढ़ सकते हैं।",
+    "Identity requirements §5", "v3.2 · 12 Sep 2026"),
+  talkLk(),
+];
+
 export function intentFix(): Msg[] {
   const q = get();
+  if (panBlocked(q)) return intentPanFix();
   if (q.selfie === "rejected") return intentVideoFix();
   return q.reason === "name" ? intentNameFix() : q.reason === "otp" ? intentOtpFix() : intentBlocker();
 }
@@ -268,7 +284,7 @@ function summaryFields(L: Tr = defaultL): string[] {
     : q.id !== "done" || q.addr !== "done" ? L(KYC_STEP, KYC_STEP_HI)
     : q.selfie !== "done" ? L("Video KYC", "वीडियो KYC")
     : L("Review and submit", "समीक्षा और सबमिट");
-  const blk = q.selfie === "rejected" ? "VK-301" : q.id === "rejected" ? ({ blur: "ID-204", name: "ID-310", otp: "ID-120" } as Record<string, string>)[q.reason] || "ID-204" : none;
+  const blk = panBlocked(q) ? "ID-305" : q.selfie === "rejected" ? "VK-301" : q.id === "rejected" ? ({ blur: "ID-204", name: "ID-310", otp: "ID-120" } as Record<string, string>)[q.reason] || "ID-204" : none;
   return [
     L("Applicant: Arjun Sunil Patil", "आवेदक: Arjun Sunil Patil"),
     L("Current step: ", "मौजूदा चरण: ") + stage,
@@ -327,6 +343,7 @@ export function route(text: string): Msg[] {
   if (/branch|visit|offline|in person|शाखा|जाना/.test(t)) return intentBranch();
   if (/what is|what's|what does|\bmean|matlab|kya hai|kya hota|explain|मतलब|क्या है|क्या होता/.test(t) && /kyc|\bpan\b|aadhaar|aadhar|आधार|पैन|केवाईसी/.test(t) && !/need|chahiye|चाहिए|instead|both|dono|दोनों/.test(t)) return intentGlossary();
   if (/otp|link|mobile|लिंक|ओटीपी|मोबाइल/.test(t)) return intentAadhaar();
+  if (panBlocked(q) && PAN_Q.test(t)) return intentPanFix();
   if (/name|naam|mismatch|नाम|अलग/.test(t)) return intentName();
   if (/e-?mail|date of birth|\bdob\b|birth|pin ?code|why .*(need|ask).*detail|ईमेल|जन्म|पिन कोड/.test(t)) return intentDetails();
   if (q.held && /extra|additional|flag|hold|अतिरिक्त/.test(t)) return intentHeld();
@@ -379,7 +396,7 @@ async function askAI(text: string): Promise<Msg[]> {
     const m: Record<string, () => Msg[]> = {
       status: intentStatus, approval: intentApproval, handoff: intentHandoff,
       fees: () => (get().mvp ? intentAbstain() : intentFees()),
-      fix: () => (q.id === "rejected" || q.selfie === "rejected" ? intentFix() : intentStatus()),
+      fix: () => (q.id === "rejected" || q.selfie === "rejected" || panBlocked(q) ? intentFix() : intentStatus()),
     };
     return (m[r.action] ?? intentAbstain)();
   }
@@ -409,6 +426,8 @@ function progressText(q: ReturnType<typeof get>): string {
 export async function routeAsync(text: string): Promise<Msg[]> {
   const q = get();
   if (isSensitive(text) || /^\D{0,12}\d{4,6}\D{0,3}$/.test(text.trim()) || /\b(pin(?!\s*code)|cvv|password)\b/i.test(text)) return route(text);
+  // A question about the PAN name check gets the approved fix, cited, in any mode.
+  if (panBlocked(q) && PAN_Q.test(text.toLowerCase())) return intentPanFix();
   // With the AI on, it reads every question first (in any language) and hands
   // personal-application questions back to the app's cards. The keyword rules
   // are only the fallback, because they misread questions like "Will I get the
@@ -422,7 +441,7 @@ export async function routeAsync(text: string): Promise<Msg[]> {
   if (byChip) return byChip();
   try {
     const c = await classify(text);
-    if (c === "blocker") return q.id === "rejected" || q.selfie === "rejected" ? intentFix() : intentStatus();
+    if (c === "blocker") return q.id === "rejected" || q.selfie === "rejected" || panBlocked(q) ? intentFix() : intentStatus();
     if (c === "fees" && get().mvp) return intentAbstain();
     const m: Record<string, () => Msg[]> = {
       safety: intentSafety, glossary: intentGlossary, branch: intentBranch, fees: intentFees, status: intentStatus,
