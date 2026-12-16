@@ -1,4 +1,4 @@
-import { set, useAppState, type Fail, type State } from "./engine/store";
+import { set, useAppState, PAN_NAME, type Fail, type State } from "./engine/store";
 import { jumpToStep, resetPrototype } from "./engine/flow";
 import { backend } from "./engine/api";
 
@@ -53,7 +53,6 @@ export function DemoPanel() {
         <select className="ctl-select" value={s.fail} onChange={(e) => set({ fail: e.target.value as Fail })}>
           <option value="none">None (everything passes)</option>
           <option value="blur">PAN photo unreadable</option>
-          <option value="pan">Name doesn't match PAN (personal details)</option>
           <option value="name">Name mismatch, PAN vs Aadhaar</option>
           {full && <>
             <option value="otp">Aadhaar OTP can't be received</option>
@@ -62,6 +61,7 @@ export function DemoPanel() {
           </>}
         </select>
       </label>
+      <button className="ctl" onClick={() => set({ panCheck: !s.panCheck, dErr: "", reason: s.reason === "pan" ? "" : s.reason })}>PAN name check (PAN says {PAN_NAME}): <b>{s.panCheck ? "On" : "Off"}</b></button>
       {full && <button className="ctl" onClick={() => set({ weak: !s.weak })}>Simulate weak connection: <b>{s.weak ? "On" : "Off"}</b></button>}
       <label className="ctl-label">Status data from the system
         <select className="ctl-select" value={s.data} onChange={(e) => set({ data: e.target.value as State["data"] })}>
