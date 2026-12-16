@@ -33,7 +33,7 @@ export function ChatSheet() {
         {s.down && <div className="sheet-strip dark">The assistant is offline. Your application is not affected. Static help and a person are still available.</div>}
         <div ref={scroll} style={{ flex: 1, overflow: "auto", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10 }} aria-live="polite">
           <div style={{ fontSize: 12.5, lineHeight: 1.45, color: "#3c4659", background: "#e8eef7", borderRadius: 10, padding: "10px 12px" }}>
-            {LR("Hi Chitra, I'm an AI. I can explain steps, check your verified status and answer document questions from approved content. I can't approve anything or see your PAN or Aadhaar details. A person is always one tap away.", "नमस्ते चित्रा, मैं एक AI हूँ। मैं चरण समझा सकता हूँ, आपकी सत्यापित स्थिति बता सकता हूँ और मंज़ूर जानकारी से दस्तावेज़ों के सवालों के जवाब दे सकता हूँ। मैं कुछ मंज़ूर नहीं कर सकता और आपके PAN या आधार की जानकारी नहीं देख सकता। एक व्यक्ति से बात हमेशा बस एक टैप दूर है।")}
+            {LR("Hi Arjun, I'm an AI. I can explain steps, check your verified status and answer document questions from approved content. I can't approve anything or see your PAN or Aadhaar details. A person is always one tap away.", "नमस्ते अर्जुन, मैं एक AI हूँ। मैं चरण समझा सकता हूँ, आपकी सत्यापित स्थिति बता सकता हूँ और मंज़ूर जानकारी से दस्तावेज़ों के सवालों के जवाब दे सकता हूँ। मैं कुछ मंज़ूर नहीं कर सकता और आपके PAN या आधार की जानकारी नहीं देख सकता। एक व्यक्ति से बात हमेशा बस एक टैप दूर है।")}
           </div>
           {s.msgs.map((m) => <MessageView key={m.id} m={m} />)}
           {s.typing && <div className="typing" aria-label="Assistant is typing"><span /><span /><span /></div>}

@@ -81,10 +81,10 @@ class NotShared extends Error {}
 // ---- Sandbox ----
 
 const SANDBOX: Record<string, LockerData> = {
-  allow: { name: "Chitra Sangatwani", panIssued: true, panLast4: "234F", docs: ["dl", "voter", "passport"], pincode: "400001", state: "Maharashtra" },
-  "name-differs": { name: "C. Sangatwani", panIssued: true, panLast4: "234F", docs: ["dl", "voter", "passport"], pincode: "400001", state: "Maharashtra" },
+  allow: { name: "Arjun Sunil Patil", panIssued: true, panLast4: "234F", docs: ["dl", "voter", "passport"], pincode: "400001", state: "Maharashtra" },
+  "name-differs": { name: "Arjun S. Patil", panIssued: true, panLast4: "234F", docs: ["dl", "voter", "passport"], pincode: "400001", state: "Maharashtra" },
   // The requested document isn't in the locker (Aadhaar still is).
-  "no-pan": { name: "Chitra Sangatwani", panIssued: false, docs: [], pincode: "400001", state: "Maharashtra" },
+  "no-pan": { name: "Arjun Sunil Patil", panIssued: false, docs: [], pincode: "400001", state: "Maharashtra" },
 };
 
 class SandboxProvider implements Provider {
