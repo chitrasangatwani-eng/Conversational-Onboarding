@@ -270,7 +270,7 @@ function summaryFields(L: Tr = defaultL): string[] {
     : L("Review and submit", "समीक्षा और सबमिट");
   const blk = q.selfie === "rejected" ? "VK-301" : q.id === "rejected" ? ({ blur: "ID-204", name: "ID-310", otp: "ID-120" } as Record<string, string>)[q.reason] || "ID-204" : none;
   return [
-    L("Applicant: Chitra Sangatwani", "आवेदक: Chitra Sangatwani"),
+    L("Applicant: Arjun Sunil Patil", "आवेदक: Arjun Sunil Patil"),
     L("Current step: ", "मौजूदा चरण: ") + stage,
     L("Status snapshot, verified just now", "स्थिति का स्नैपशॉट, अभी सत्यापित"),
     L("Error code: ", "त्रुटि कोड: ") + blk,

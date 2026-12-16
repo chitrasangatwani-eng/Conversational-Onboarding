@@ -38,7 +38,7 @@ export function App() {
             <button aria-pressed={s.lang === "en"} onClick={() => setLang("en")}>English</button>
             <button aria-pressed={s.lang === "hi"} onClick={() => setLang("hi")} lang="hi">हिन्दी</button>
           </div>
-          <div className="topbar-user">{T("Chitra Sangatwani · Applicant")}</div>
+          <div className="topbar-user">{T("Arjun Sunil Patil · Applicant")}</div>
         </header>
         <div className="trust-strip" role="note">
           <span>{T("Secure session")}</span>

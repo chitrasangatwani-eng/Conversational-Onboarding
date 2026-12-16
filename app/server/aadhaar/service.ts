@@ -55,7 +55,7 @@ class SandboxProvider implements AadhaarProvider {
     if (!r || r.code !== otp) return null;
     this.codes.delete(ref);
     // Sandbox test numbers: one ending 0000 returns a different name, to try the mismatch path.
-    return { name: r.last4 === "0000" ? "C. Sangatwani" : "Chitra Sangatwani", pincode: "400001", state: "Maharashtra" };
+    return { name: r.last4 === "0000" ? "Arjun S. Patil" : "Arjun Sunil Patil", pincode: "400001", state: "Maharashtra" };
   }
 }
 

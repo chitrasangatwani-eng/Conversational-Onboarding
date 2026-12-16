@@ -9,7 +9,7 @@ import { T } from "../engine/t";
 // is live and shrinks to a corner preview once the call connects.
 
 const prompts = (doc: string) => [
-  T("Hello Chitra. Please look at the camera."),
+  T("Hello Arjun. Please look at the camera."),
   T("Please hold your {doc} next to your face.", { doc }),
   T("Now turn your head slowly to the left, then right."),
   T("Thank you. Please stay on the line."),

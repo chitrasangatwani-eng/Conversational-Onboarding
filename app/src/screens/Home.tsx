@@ -56,10 +56,10 @@ export function Home() {
     <>
       <div className="home">
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
-          <div className="avatar">CS</div>
-          <div style={{ flex: 1 }}><div style={{ fontSize: 17, fontWeight: 600 }}>{T("Chitra Sangatwani")}</div><div style={{ fontSize: 13, color: "#5f6b80" }}>{T("Signed in · Applicant")}</div></div>
+          <div className="avatar">AP</div>
+          <div style={{ flex: 1 }}><div style={{ fontSize: 17, fontWeight: 600 }}>{T("Arjun Sunil Patil")}</div><div style={{ fontSize: 13, color: "#5f6b80" }}>{T("Signed in · Applicant")}</div></div>
         </div>
-        <div style={{ fontSize: 14, color: "#5f6b80" }}>{T("Welcome back, Chitra. Open your account")}</div>
+        <div style={{ fontSize: 14, color: "#5f6b80" }}>{T("Welcome back, Arjun. Open your account")}</div>
         <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.15, margin: "6px 0 18px" }}>{T("{done} of 5 steps done", { done })}</div>
         <div className="progress"><div style={{ width: (done / 5) * 100 + "%" }} /></div>
 

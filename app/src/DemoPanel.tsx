@@ -6,7 +6,7 @@ import { backend } from "./engine/api";
 function testFill(s: State): { label: string; patch: Partial<State> } | null {
   if (s.screen === "mobile" && s.mobStage === "enter") return { label: "mobile 9876543210", patch: { mobNum: "9876543210", mobErr: "" } };
   if (s.screen === "mobile" && (backend() === "local" || s.otpDemo)) { const c = s.otpDemo || "123456"; return { label: "OTP " + c, patch: { otp: c, otpErr: "" } }; }
-  if (s.screen === "details") return { label: "email and PIN", patch: { dEmail: "chitra.sangatwani@example.com", dPin: "400001", dErr: "" } };
+  if (s.screen === "details") return { label: "email and PIN", patch: { dEmail: "arjun.patil@example.com", dPin: "400001", dErr: "" } };
   if (s.screen === "aadhaar" && s.aadStage === "enter") return { label: "Aadhaar 2345 6789 0124", patch: { aadNum: "234567890124", aadConsent: true, aadErr: "" } };
   if (s.screen === "aadhaar" && s.aadDemo) return { label: "Aadhaar OTP " + s.aadDemo, patch: { aadOtp: s.aadDemo, aadErr: "" } };
   return null;
